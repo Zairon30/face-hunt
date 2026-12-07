@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐯</text></svg>">
+<title>Face Hunt — Guess the Hidden Animal Face</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1><span class="wob">🐾</span> Face Hunt</h1>
+<p class="sub">Guess the animal, then reveal the swapped face!</p>
+
+<section class="panel" id="setup">
+  <h3 class="step"><span class="badge">1</span> Add your animal photos</h3>
+  <p class="hint">The file name fills in the animal name automatically, and you can edit it for each photo.</p>
+  <div class="row">
+    <input type="file" id="files" accept="image/*" multiple>
+    <button id="sampleBtn">Use sample tiger &amp; koala</button>
+  </div>
+  <div id="list"></div>
+  <p class="hint" id="setupHint">Add at least two animals.</p>
+  <div class="row"><button class="pri" id="startBtn" disabled>Start game</button></div>
+</section>
+
+<section class="panel hide" id="game">
+  <div class="top"><span class="pill">Question <b id="qn">0</b>/<b id="qt">0</b></span></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <canvas id="cv"></canvas>
+  <h2 class="q" id="question">What animal is this?</h2>
+  <div class="sw"><div class="status" id="status"></div></div>
+  <div class="row">
+    <button id="showBtn" class="pri">👀 Show face</button>
+    <button id="nextBtn" disabled>Next →</button>
+  </div>
+  <div class="row"><button id="editBtn">✏️ Edit animals</button></div>
+</section>
+</main>
+<div class="snd"><button id="musicBtn" title="Music on/off">🎵</button><button id="sfxBtn" title="Sound effects on/off">🔊</button></div>
+<canvas id="fx"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
